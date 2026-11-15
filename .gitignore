@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+~$*
+.playwright-mcp/
+design-preview/
+pitwall-brag/
+studysanctuary-brag/
+Portfolio redesign.*
