@@ -158,7 +158,7 @@ td.empty { color: var(--line-strong); }
 .video-poster { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .video-poster img { transition: transform .6s var(--ease); }
 .video-poster:hover img { transform: scale(1.03); }
-.play { position: absolute; left: 20px; bottom: 20px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #0E0F11; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); transition: transform .3s var(--ease); }
+.play { position: absolute; right: 20px; bottom: 20px; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #FFFFFF; color: #0E0F11; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); transition: transform .3s var(--ease); }
 .video-poster:hover .play { transform: scale(1.08); }
 .play svg { width: 24px; height: 24px; margin-left: 3px; }
 
@@ -443,7 +443,7 @@ details[open]::details-content { block-size: auto; }
   .p-hero { padding: 24px 0 56px; }
   .back { margin-bottom: 32px; }
   .p-hero .stats, #video, .p-nav { margin-top: 48px; }
-  .play { width: 44px; height: 44px; left: 12px; bottom: 12px; }
+  .play { width: 44px; height: 44px; right: 12px; bottom: 12px; }
   .play svg { width: 18px; height: 18px; }
   .site-footer .container { justify-content: center; text-align: center; }
 

@@ -220,7 +220,7 @@ window.CONTENT = {
       name: "Study Sanctuary",
       kicker: "Multi-agent tutor · hybrid RAG · evals",
       oneLiner: "A multi-agent AI tutor that answers from a student's own notes, flags anything beyond them, quizzes and grades the student, and tracks their level, learning style and struggles.",
-      video: { src: "assets/media/study-sanctuary.mp4", poster: "assets/media/study-sanctuary-poster.jpg", label: "Play the Study Sanctuary video (24 seconds)" },
+      video: { src: "assets/media/study-sanctuary-demo.mp4", poster: "assets/media/study-sanctuary-thumb.jpg", label: "Play the Study Sanctuary video (26 seconds)" },
       links: [
         { label: "GitHub", href: "https://github.com/art3mis-xo/AIStudySanctuary" }
       ],
