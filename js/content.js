@@ -33,17 +33,12 @@ window.CONTENT = {
     ],
     description: "AI and Software Engineer with a focus on intelligent systems, backend development, and applied machine learning. I enjoy designing robust architectures and building end-to-end solutions that bridge AI research and real-world applications.",
     primary: { label: "View my work", href: "#projects" },
-    secondary: { label: "Download CV" },
-    stats: [
-      { n: "1,049", k: "Safety limits, page-cited", d: "From 559 pages of instrument manuals at IIT Madras." },
-      { n: "0", k: "Unsafe allows", d: "On a 50-question benchmark against three frontier models." },
-      { n: "0.874 → 0.667", k: "A score I threw away", d: "The first was data leakage. I report the honest number." }
-    ]
+    secondary: { label: "Download CV" }
   },
 
   about: {
-    kicker: "About",
-    title: "About me",
+    title: "About Me",
+    photo: "assets/about-photo.jpg",
     paragraphs: [
       "I'm an AI and Software Engineer with a Master's in Computing (AI Specialisation) from the National University of Singapore. Turning data into intelligence, algorithms into insights, and complex ideas into AI-powered solutions is what draws me to this field.",
       "The most interesting problems are rarely the ones with obvious answers; they're the ones that invite experimentation, challenge assumptions, and reward a closer look. Whether exploring an unfamiliar concept or working through a challenging problem, there's something particularly rewarding about getting to the heart of how things work.",
@@ -211,83 +206,6 @@ window.CONTENT = {
     },
 
     {
-      slug: "hdb",
-      cardName: "Singapore HDB Price Prediction",
-      category: "Machine Learning · Predictive Analytics · Geospatial Data Science",
-      tagline: "Predicting Singapore resale flat prices through gradient boosting and geospatial feature engineering.",
-      explanation: "A tabular machine learning project exploring how location, accessibility, property attributes and market trends influence Singapore HDB resale prices.",
-      highlights: [
-        { t: "Geospatial Feature Engineering", d: "Spatial joins, amenity proximity and distance-based features." },
-        { t: "Loss-Metric Alignment", d: "Area-weighted training objective aligned with total resale price RMSE." },
-        { t: "Temporal Generalization", d: "Investigated the gap between random cross-validation and future-period prediction." }
-      ],
-      techStack: ["Python", "Scikit-learn", "HistGradientBoosting", "GeoPandas", "SHAP", "Pandas", "NumPy"],
-      page: "hdb.html",
-      name: "Singapore HDB Resale Price Prediction",
-      shortName: "HDB Price Prediction",
-      kicker: "Tabular ML · geospatial features · team of 5",
-      oneLiner: "HDB resale price prediction for Singapore flats, built for a class Kaggle competition (CS5228, NUS). Tabular ML with geospatial feature engineering: no LLM, RAG, agents or neural net in the final model.",
-      links: [
-        { label: "GitHub", href: "https://github.com/art3mis-xo/Singapore-Housing-Market-Prediction" }
-      ],
-      cardStats: [
-        { n: "26,252 SGD", d: "5-fold CV RMSE (± 309). 53% lower than a linear regression baseline." },
-        { n: "3.70%", d: "MAPE, with R² of 0.980, on 129,971 training rows." },
-        { n: "2.4×", d: "How much random CV overstated forward accuracy. On a 2024–25 holdout, RMSE is 62,625." }
-      ],
-      cardTags: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas"],
-      stats: [
-        { n: "26,252", k: "5-fold CV RMSE, SGD", d: "± 309. Linear regression baseline: 56,141." },
-        { n: "3.70%", k: "MAPE", d: "R² 0.980." },
-        { n: "62,625", k: "Temporal holdout RMSE", d: "Train 2017–23, test 2024–25. MAPE 7.66%." },
-        { n: "95 ms", k: "Single-row latency, p50", d: "p95 134 ms. 50,000 rows in 1.10 s." }
-      ],
-      problem: [
-        { t: "The task", d: "Predict the resale price of an HDB flat from its attributes and its location. The competition metric is RMSE on total price." },
-        { t: "The data", d: "129,971 training rows and 50,000 test rows, with 26 towns, 156 subzones and 21 flat models." }
-      ],
-      built: [
-        { t: "Gradient boosting", d: "scikit-learn `HistGradientBoostingRegressor`, 3,200 trees, 33 features." },
-        { t: "Loss–metric alignment", d: "Predict price per sqm and weight samples by area², so the training loss equals RMSE on total price." },
-        { t: "Geospatial features", d: "GeoPandas spatial joins in SVY21 (EPSG:3414), nearest-amenity walking distances, and non-overlapping 0–1 km / 1–2 km ring counts for MRT, malls, hawkers and schools." },
-        { t: "Target encoding", d: "For high-cardinality categories (towns, subzones, flat models), fit on train only." },
-        { t: "Time features", d: "Cyclic sin/cos month encoding and the quarterly Resale Price Index." },
-        { t: "Explainability", d: "Permutation importance and SHAP." }
-      ],
-      diagram: { id: "hdb", caption: "Location is turned into distances and ring counts before the model sees it." },
-      method: [
-        { t: "5-fold cross-validation", d: "Reported as mean ± standard deviation across folds." },
-        { t: "Two baselines", d: "A naive town × flat-type average and a linear regression, next to the model." },
-        { t: "Temporal holdout", d: "Train on 2017–23, test on 2024–25, to see how the model does forward in time." }
-      ],
-      results: {
-        cols: ["Metric", "Value", "Notes"],
-        rows: [
-          { cells: ["Final model, 5-fold CV RMSE", "26,252 ± 309 SGD", "129,971 training rows."] },
-          { cells: ["MAPE / R²", "3.70% / 0.980", ""] },
-          { cells: ["Linear regression baseline RMSE", "56,141", "The model is 53% lower."] },
-          { cells: ["Town × flat-type average baseline RMSE", "121,549", "The model is 78% lower."] },
-          { cells: ["Leak-free target encoding (refit per fold) RMSE", "26,203 ± 306", "In-fold encoding changed RMSE by only 49 SGD."] },
-          { cells: ["Temporal holdout RMSE", "62,625", "Train 2017–23, test 2024–25. MAPE 7.66%."], warn: true },
-          { cells: ["Batch inference, 50,000 rows", "1.10 s", ""] },
-          { cells: ["Single-row latency", "p50 95 ms, p95 134 ms", ""] }
-        ]
-      },
-      caveatsTitle: "Honest caveats",
-      caveats: [
-        "Random CV overstated forward accuracy 2.4× (26.3k → 62.6k RMSE), because trees cannot extrapolate the price index.",
-        "The Kaggle leaderboard score was not measured.",
-        "This was a team of 5."
-      ],
-      next: [
-        "Commit the evaluation script and its results to the repository.",
-        "Close the forward-in-time gap: tree models cannot extrapolate the price index."
-      ],
-      stack: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas", "NumPy", "Jupyter"]
-    }
-  ,
-
-    {
       slug: "study-sanctuary",
       category: "Generative AI · RAG · Agentic Systems · Full-Stack Development",
       tagline: "An AI-powered learning assistant combining personalized study workflows, document-grounded retrieval and automated assessment.",
@@ -395,6 +313,82 @@ window.CONTENT = {
         "Real users."
       ],
       stack: ["FastAPI", "LangGraph", "React", "ChromaDB / Pinecone", "FastEmbed bge-small", "BM25 + RRF", "Groq gpt-oss-120b", "Camelot", "SQLite", "pytest (102 tests)", "Render"]
+    },
+
+    {
+      slug: "hdb",
+      cardName: "Singapore HDB Price Prediction",
+      category: "Machine Learning · Predictive Analytics · Geospatial Data Science",
+      tagline: "Predicting Singapore resale flat prices through gradient boosting and geospatial feature engineering.",
+      explanation: "A tabular machine learning project exploring how location, accessibility, property attributes and market trends influence Singapore HDB resale prices.",
+      highlights: [
+        { t: "Geospatial Feature Engineering", d: "Spatial joins, amenity proximity and distance-based features." },
+        { t: "Loss-Metric Alignment", d: "Area-weighted training objective aligned with total resale price RMSE." },
+        { t: "Temporal Generalization", d: "Investigated the gap between random cross-validation and future-period prediction." }
+      ],
+      techStack: ["Python", "Scikit-learn", "HistGradientBoosting", "GeoPandas", "SHAP", "Pandas", "NumPy"],
+      page: "hdb.html",
+      name: "Singapore HDB Resale Price Prediction",
+      shortName: "HDB Price Prediction",
+      kicker: "Tabular ML · geospatial features · team of 5",
+      oneLiner: "HDB resale price prediction for Singapore flats, built for a class Kaggle competition (CS5228, NUS). Tabular ML with geospatial feature engineering: no LLM, RAG, agents or neural net in the final model.",
+      links: [
+        { label: "GitHub", href: "https://github.com/art3mis-xo/Singapore-Housing-Market-Prediction" }
+      ],
+      cardStats: [
+        { n: "26,252 SGD", d: "5-fold CV RMSE (± 309). 53% lower than a linear regression baseline." },
+        { n: "3.70%", d: "MAPE, with R² of 0.980, on 129,971 training rows." },
+        { n: "2.4×", d: "How much random CV overstated forward accuracy. On a 2024–25 holdout, RMSE is 62,625." }
+      ],
+      cardTags: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas"],
+      stats: [
+        { n: "26,252", k: "5-fold CV RMSE, SGD", d: "± 309. Linear regression baseline: 56,141." },
+        { n: "3.70%", k: "MAPE", d: "R² 0.980." },
+        { n: "62,625", k: "Temporal holdout RMSE", d: "Train 2017–23, test 2024–25. MAPE 7.66%." },
+        { n: "95 ms", k: "Single-row latency, p50", d: "p95 134 ms. 50,000 rows in 1.10 s." }
+      ],
+      problem: [
+        { t: "The task", d: "Predict the resale price of an HDB flat from its attributes and its location. The competition metric is RMSE on total price." },
+        { t: "The data", d: "129,971 training rows and 50,000 test rows, with 26 towns, 156 subzones and 21 flat models." }
+      ],
+      built: [
+        { t: "Gradient boosting", d: "scikit-learn `HistGradientBoostingRegressor`, 3,200 trees, 33 features." },
+        { t: "Loss–metric alignment", d: "Predict price per sqm and weight samples by area², so the training loss equals RMSE on total price." },
+        { t: "Geospatial features", d: "GeoPandas spatial joins in SVY21 (EPSG:3414), nearest-amenity walking distances, and non-overlapping 0–1 km / 1–2 km ring counts for MRT, malls, hawkers and schools." },
+        { t: "Target encoding", d: "For high-cardinality categories (towns, subzones, flat models), fit on train only." },
+        { t: "Time features", d: "Cyclic sin/cos month encoding and the quarterly Resale Price Index." },
+        { t: "Explainability", d: "Permutation importance and SHAP." }
+      ],
+      diagram: { id: "hdb", caption: "Location is turned into distances and ring counts before the model sees it." },
+      method: [
+        { t: "5-fold cross-validation", d: "Reported as mean ± standard deviation across folds." },
+        { t: "Two baselines", d: "A naive town × flat-type average and a linear regression, next to the model." },
+        { t: "Temporal holdout", d: "Train on 2017–23, test on 2024–25, to see how the model does forward in time." }
+      ],
+      results: {
+        cols: ["Metric", "Value", "Notes"],
+        rows: [
+          { cells: ["Final model, 5-fold CV RMSE", "26,252 ± 309 SGD", "129,971 training rows."] },
+          { cells: ["MAPE / R²", "3.70% / 0.980", ""] },
+          { cells: ["Linear regression baseline RMSE", "56,141", "The model is 53% lower."] },
+          { cells: ["Town × flat-type average baseline RMSE", "121,549", "The model is 78% lower."] },
+          { cells: ["Leak-free target encoding (refit per fold) RMSE", "26,203 ± 306", "In-fold encoding changed RMSE by only 49 SGD."] },
+          { cells: ["Temporal holdout RMSE", "62,625", "Train 2017–23, test 2024–25. MAPE 7.66%."], warn: true },
+          { cells: ["Batch inference, 50,000 rows", "1.10 s", ""] },
+          { cells: ["Single-row latency", "p50 95 ms, p95 134 ms", ""] }
+        ]
+      },
+      caveatsTitle: "Honest caveats",
+      caveats: [
+        "Random CV overstated forward accuracy 2.4× (26.3k → 62.6k RMSE), because trees cannot extrapolate the price index.",
+        "The Kaggle leaderboard score was not measured.",
+        "This was a team of 5."
+      ],
+      next: [
+        "Commit the evaluation script and its results to the repository.",
+        "Close the forward-in-time gap: tree models cannot extrapolate the price index."
+      ],
+      stack: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas", "NumPy", "Jupyter"]
     }
   ],
 

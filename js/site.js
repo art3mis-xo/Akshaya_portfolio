@@ -23,6 +23,7 @@
     back: svg('<path d="M20 12H4M10 6l-6 6 6 6"/>'),
     check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>', "check"),
     chev: svg('<path d="m6 9 6 6 6-6"/>', "chev"),
+    pin: svg('<path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>'),
     download: svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
     mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
     theme: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>'),
@@ -123,7 +124,6 @@
   function hero() {
     var h = C.hero, s = C.site;
     return '<section class="hero" id="top"><div class="container">' +
-      '<img class="avatar" src="' + s.photo + '" alt="Portrait of ' + esc(s.name) + '" width="72" height="72">' +
       '<p class="greeting">' + esc(h.greeting) + "</p>" +
       '<h1><span class="lead-line">' + esc(h.lead) + "</span>" +
       '<span class="rotator" aria-hidden="true">' + map(h.rotate, function (r, i) { return '<span class="rot' + (i === 0 ? " on" : "") + '">' + esc(r) + "</span>"; }) + "</span>" +
@@ -132,14 +132,16 @@
       '<div class="hero-cta"><a class="btn primary" href="' + h.primary.href + '">' + esc(h.primary.label) + " " + ICON.next + "</a>" +
       '<a class="btn" href="' + s.resume + '">' + ICON.download + " " + esc(h.secondary.label) + "</a></div>" +
       socials() +
-      "</div></section>" +
-      '<section class="proof" aria-label="Proof"><div class="container">' + stats(h.stats, "stats-proof") + "</div></section>";
+      "</div></section>";
   }
 
   function about() {
     var a = C.about;
-    return '<section class="section" id="about" aria-labelledby="about-h"><div class="container narrow">' + secHead(a.kicker, a.title, "", "about-h") +
-      '<div class="about-text rv">' + map(a.paragraphs, function (p, i) { return '<p' + (i === 0 ? ' class="first"' : "") + ">" + fmt(p) + "</p>"; }) + "</div>" +
+    return '<section class="section" id="about" aria-labelledby="about-h"><div class="container about-grid">' +
+      '<div class="about-photo rv"><img src="' + a.photo + '" alt="Portrait of ' + esc(C.site.name) + '" width="800" height="1000" loading="lazy" decoding="async"></div>' +
+      '<div class="about-text rv"><h2 id="about-h">' + esc(a.title) + "</h2>" +
+      map(a.paragraphs, function (p) { return "<p>" + fmt(p) + "</p>"; }) +
+      '<a class="btn" href="' + C.site.resume + '">' + ICON.download + " Download CV</a></div>" +
       "</div></section>";
   }
 
@@ -160,7 +162,7 @@
           (p.video ? '<button type="button" class="linkish" data-play="' + vid + '">Demo Video ' + ICON.play.replace("<svg", '<svg class="i"') + "</button>" : "") +
           '<a class="more" href="' + p.page + '">Case Study ' + ICON.next + "</a>";
         return '<article class="show-row rv' + (i % 2 ? " flip" : "") + '">' +
-          '<div class="show-media">' + (p.video ? video(p.video, vid) : figure(p.diagram, "narrow")) + "</div>" +
+          '<div class="show-media">' + (p.video ? video(p.video, vid) : p.image ? '<div class="video poster-only"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt || "") + '" width="1920" height="1080" loading="lazy" decoding="async"></div>' : figure(p.diagram, "narrow")) + "</div>" +
           '<div class="show-text"><p class="kicker">' + esc(p.category) + "</p>" +
           '<h3><a href="' + p.page + '">' + esc(p.cardName || p.name) + "</a></h3>" +
           '<p class="tagline">' + fmt(p.tagline) + "</p>" +
@@ -180,7 +182,7 @@
           "<h3>" + esc(x.role) + "</h3>" +
           '<p class="j-org"><a href="' + x.orgUrl + '"' + ext(x.orgUrl) + ">" + esc(x.org) + "</a>" +
           (x.team ? '<br><a href="' + x.teamUrl + '"' + ext(x.teamUrl) + ">" + esc(x.team) + "</a>" : "") +
-          '<span class="j-place">' + esc(x.place) + "</span></p>" +
+          '<span class="j-place">' + ICON.pin + esc(x.place) + "</span></p>" +
           (x.headline ? '<p class="j-headline">' + esc(x.headline) + "</p>" : "") +
           checks(x.bullets) +
           (x.more ? '<a class="j-more" href="' + x.more.href + '">' + esc(x.more.label) + " " + ICON.next + "</a>" : "") +
