@@ -32,8 +32,7 @@ window.CONTENT = {
       "Scalable software solutions"
     ],
     description: "AI and Software Engineer with a focus on intelligent systems, backend development, and applied machine learning. I enjoy designing robust architectures and building end-to-end solutions that bridge AI research and real-world applications.",
-    primary: { label: "View my work", href: "#projects" },
-    secondary: { label: "Download CV" }
+    primary: { label: "View my work", href: "#projects" }
   },
 
   about: {

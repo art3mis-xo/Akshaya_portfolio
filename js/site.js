@@ -130,7 +130,7 @@
       '<span class="sr-only"> ' + esc(h.rotate.join(", ")) + "</span></h1>" +
       '<p class="hero-desc">' + fmt(h.description) + "</p>" +
       '<div class="hero-cta"><a class="btn primary" href="' + h.primary.href + '">' + esc(h.primary.label) + " " + ICON.next + "</a>" +
-      '<a class="btn" href="' + s.resume + '">' + ICON.download + " " + esc(h.secondary.label) + "</a></div>" +
+      "</div>" +
       socials() +
       "</div></section>";
   }
