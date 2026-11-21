@@ -318,6 +318,8 @@ window.CONTENT = {
     {
       slug: "hdb",
       cardName: "Singapore HDB Price Prediction",
+      image: "assets/media/hdb-poster.jpg",
+      imageAlt: "HDB flats in Singapore at dusk",
       category: "Machine Learning · Predictive Analytics · Geospatial Data Science",
       tagline: "Predicting Singapore resale flat prices through gradient boosting and geospatial feature engineering.",
       explanation: "A tabular machine learning project exploring how location, accessibility, property attributes and market trends influence Singapore HDB resale prices.",
