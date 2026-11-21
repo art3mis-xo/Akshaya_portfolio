@@ -551,12 +551,12 @@ window.CONTENT = {
     title: "When I'm Not Building",
     intro: "The things that keep me curious when I'm not working on AI.",
     items: [
-      { t: "F1", d: "Because apparently watching cars go in circles is a personality trait." },
-      { t: "Chess", d: "For the neuroplasticity™." },
-      { t: "Sudoku", d: "When I need a break from actual problems, I create smaller ones." },
-      { t: "Spanish", d: "A little language-learning side quest. A1 unlocked." },
-      { t: "Japanese", d: "Another language has entered the chat." },
-      { t: "Anime", d: "One Piece has taught me two things: never give up on your dreams, and apparently 1000 episodes is not that many." }
+      { art: "f1", t: "F1", d: "Because apparently watching cars go in circles is a personality trait." },
+      { art: "chess", t: "Chess", d: "For the neuroplasticity™." },
+      { art: "sudoku", t: "Sudoku", d: "When I need a break from actual problems, I create smaller ones." },
+      { art: "spanish", t: "Spanish", d: "A little language-learning side quest. A1 unlocked." },
+      { art: "japanese", t: "Japanese", d: "Another language has entered the chat." },
+      { art: "anime", t: "Anime", d: "One Piece has taught me two things: never give up on your dreams, and apparently 1000 episodes is not that many." }
     ]
   },
 

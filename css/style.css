@@ -276,6 +276,51 @@ details[open]::details-content { block-size: auto; }
 .pub-stats > div:first-child dt { color: var(--accent); }
 .pub-stats dd { font-size: 14px; color: var(--muted); text-align: right; }
 
+/* ---------- when I'm not building ---------- */
+.tile.hobby { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.hobby h3, .hobby p { padding: 0 24px; }
+.hobby h3 { margin-top: 20px; font-size: 17px; }
+.hobby p { margin: 6px 0 24px; }
+.hobby-art { display: grid; place-items: center; height: 132px; border-bottom: 1px solid var(--line); background-color: var(--bg); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 14px 14px; transition: background-color .3s var(--ease); }
+.hobby:hover .hobby-art { background-color: var(--accent-soft); }
+.art { width: 100%; max-width: 230px; height: auto; overflow: visible; }
+.art text { font-family: var(--sans); }
+.motion .hobby.rv { transition-delay: calc(var(--i) * 70ms); }
+/* F1 */
+.art .trk { fill: none; stroke: var(--line-strong); stroke-width: 12; stroke-linejoin: round; }
+.art .trk-line { fill: none; stroke: var(--surface); stroke-width: 1.2; stroke-dasharray: 5 7; }
+.art .flag rect { fill: var(--text); }
+.art .car rect { fill: var(--accent); }
+.art .car .car-nose { fill: var(--text); }
+/* chess */
+.art .sq-l { fill: var(--surface); }
+.art .sq-d { fill: var(--line-strong); }
+.art .target { fill: var(--accent); opacity: 0; }
+.art .piece { font-size: 20px; fill: var(--text); }
+/* sudoku */
+.art .cell { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.art .grid-frame { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.art .given { font: 600 15px var(--mono); fill: var(--text); }
+.art .filled { font: 600 15px var(--mono); fill: var(--accent); }
+/* spanish */
+.art .bubble path { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+.art .bubble text { font-size: 18px; font-weight: 600; fill: var(--text); }
+.art .lvl { fill: var(--line); }
+.art .lvl-fill { fill: var(--accent); }
+.art .lvl-t { font: 500 10px var(--mono); fill: var(--muted); }
+.art .lvl-t.on { fill: var(--accent); }
+/* japanese */
+.art .kana { font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif; font-size: 26px; font-weight: 600; fill: var(--text); }
+.art .romaji { font: 500 11px var(--mono); letter-spacing: .12em; fill: var(--muted); }
+/* anime */
+.art .ep-label { font: 500 10px var(--mono); letter-spacing: .2em; fill: var(--muted); }
+.art .ep-num { font: 600 34px var(--mono); letter-spacing: -.04em; fill: var(--text); }
+.art .ep-track { fill: var(--line); }
+.art .ep-fill { fill: var(--accent); transform-box: fill-box; transform-origin: left; }
+.counting .art .ep-fill { animation: ep-fill 1.8s cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes ep-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.still .art .filled, .still .art .kana { opacity: 1; }
+
 /* ---------- contact + footer ---------- */
 .contact { text-align: center; }
 .contact h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 600; line-height: 1.05; letter-spacing: -.035em; }

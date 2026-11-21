@@ -216,7 +216,10 @@
   function beyond() {
     var b = C.beyond;
     return '<section class="section" id="beyond" aria-labelledby="beyond-h"><div class="container">' + secHead("Off the clock", b.title, b.intro, "beyond-h") +
-      '<div class="rv">' + tiles(b.items, "tiles-3", "h3") + "</div></div></section>";
+      '<div class="tiles tiles-3 hobbies">' + map(b.items, function (t, i) {
+        return '<div class="tile hobby rv" style="--i:' + i + '">' + (window.renderHobbyArt ? window.renderHobbyArt(t.art) : "") +
+          "<h3>" + fmt(t.t) + "</h3><p>" + fmt(t.d) + "</p></div>";
+      }) + "</div></div></section>";
   }
 
   function contact() {
@@ -291,6 +294,8 @@
     try { localStorage.setItem("theme", next); } catch (e) {}
     labelTheme();
   });
+
+  if (window.initHobbyArt) window.initHobbyArt(document.getElementById("beyond"), reduceMotion);
 
   // Mobile menu
   var menuBtn = document.querySelector(".menu-toggle"), nav = document.getElementById("nav");
