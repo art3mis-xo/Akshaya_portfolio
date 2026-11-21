@@ -14,139 +14,73 @@ window.CONTENT = {
   },
 
   nav: [
-    { label: "Experience", href: "#experience" },
-    { label: "Work", href: "#work" },
-    { label: "Publication", href: "#publication" },
     { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
     { label: "Contact", href: "#contact" }
   ],
 
   hero: {
-    role: "Project Associate, AOC Testbed · IIT Madras",
-    headline: "AI engineer building LLM systems with guardrails, and",
-    headlineAccent: "measuring whether they work.",
+    greeting: "Hi, I'm Akshaya.",
+    lead: "I design & build",
+    rotate: [
+      "Intelligent automation systems",
+      "Agentic AI systems",
+      "LLM-powered applications",
+      "Data-driven applications",
+      "Scalable software solutions"
+    ],
+    description: "AI and Software Engineer with a focus on intelligent systems, backend development, and applied machine learning. I enjoy designing robust architectures and building end-to-end solutions that bridge AI research and real-world applications.",
+    primary: { label: "View my work", href: "#projects" },
+    secondary: { label: "Download CV" },
     stats: [
-      { n: "1,049", k: "Safety limits, page-cited", d: "Extracted from 559 pages of instrument manuals at IIT Madras." },
-      { n: "0", k: "Unsafe allows", d: "On a 50-question benchmark run against three frontier models. The system fails closed." },
-      { n: "0.874 → 0.667", k: "A score I threw away", d: "The first was data leakage. I found it, rebuilt the model and report the honest number." }
+      { n: "1,049", k: "Safety limits, page-cited", d: "From 559 pages of instrument manuals at IIT Madras." },
+      { n: "0", k: "Unsafe allows", d: "On a 50-question benchmark against three frontier models." },
+      { n: "0.874 → 0.667", k: "A score I threw away", d: "The first was data leakage. I report the honest number." }
     ]
   },
 
-  experience: {
-    title: "Experience",
-    intro: "Where I've built and shipped.",
-    items: [
-      {
-        featured: true,
-        dates: "Oct 2026 – Present",
-        role: "Project Associate",
-        org: "Indian Institute of Technology Madras",
-        orgUrl: "https://www.iitm.ac.in/",
-        team: "Advanced Optical Communication (AOC) Testbed",
-        teamUrl: "https://www.aoctestbed.in/",
-        place: "Chennai, India",
-        project: {
-          name: "MARLIN",
-          title: "A safety-first AI agent for lab instruments",
-          oneLiner: "An on-prem, human-in-the-loop AI system that turns instrument manuals into verified, page-cited safety knowledge, then plans experiments in plain English and refuses anything the manuals don't allow.",
-          problem: "Lab instruments worth crores; their limits buried in 500+ pages of manuals. A wrong upper limit can destroy equipment, so a system that guesses is worse than no system.",
-          stats: [
-            { n: "559 pages", k: "6 instruments · 11 documents", d: "Turned into 1,049 limits with 1,821 source citations." },
-            { n: "40 / 50", k: "Benchmark, with human review", d: "Three frontier models scored 32–36. The pipeline alone scores 28." },
-            { n: "0", k: "Unsafe allows", d: "With or without review. The pipeline fails closed." }
-          ],
-          highlights: [
-            { t: "Architecture", d: "Designed and built MARLIN, an on-prem, human-in-the-loop LLM system that converts 559 pages of instrument manuals into 1,049 page-cited safety limits, using a \"model proposes, code verifies\" architecture with deterministic grounding." },
-            { t: "Verification", d: "Built a multi-agent verification pipeline: a coverage agent with a convergence loop, plus a two-model blind-consensus resolver. It produced 514 automated decisions and escalated disagreements to a reviewer console with digest-bound approvals." },
-            { t: "Evaluation", d: "Built an evaluation harness (independent answer keys, 36 behavioural safety tests and a blind two-stage LLM judge) to benchmark against GPT-6, Claude Sonnet 5.5 and Gemini. MARLIN scored 40/50 with zero unsafe allows, against 32–36 for the frontier models." },
-            { t: "Human review", d: "Showed that structured human review raised safety accuracy 61% (18 → 29/36) and cut false refusals by 75%, on a fully local model stack running on a single 16 GB GPU." }
-          ],
-          how: {
-            label: "How it works",
-            diagrams: [
-              { id: "marlin-offline", caption: "Offline: manuals become verified, page-cited knowledge. No model writes the knowledge base." },
-              { id: "marlin-live", caption: "Live: the LLM can read or change state only through 9 deterministic tools. Every plan change is re-validated." }
-            ],
-            principlesTitle: "Design rules",
-            principles: [
-              { t: "The model proposes, code verifies", d: "LLMs emit small, typed facts with a line citation. Deterministic code builds the JSON against a fixed Pydantic schema." },
-              { t: "Grounding by construction", d: "A value is verified only if its number literally appears on the cited line of printed text. Vision-model transcriptions can never self-verify." },
-              { t: "Coverage loop", d: "Code marks every numeric line that no fact cites. An agent must account for each one, and a second read audits every dismissal. At most 6 rounds." },
-              { t: "Two-model consensus", d: "gpt-oss:20b and phi4 read blind and independently. A fact is settled only if both agree and code finds every number on a cited line." },
-              { t: "Strict safety gate", d: "Unit conversion with pint, channel resolution, strictest-limit intersection. Fails closed on anything unverified, conflicting or unknown." },
-              { t: "Digest-bound approval", d: "Approval is bound to a cryptographic digest of the exact plan shown. Any later change resets it, and chat text can never approve." },
-              { t: "Layered knowledge", d: "Generated JSON, an agent-decision layer and a human-decision layer, merged at runtime. The person's decision wins." },
-              { t: "Fully on-prem", d: "Every model runs locally through Ollama on one 16 GB workstation GPU. No data leaves the lab." }
-            ],
-            benchmark: {
-              title: "Benchmark against frontier models",
-              caption: "Same documents, one fixed prompt, 3 instruments, 50 questions: 36 behavioural safety tests run through the same safety gate, and 14 fact questions marked by a blind two-stage LLM judge with human spot-checks.",
-              cols: ["System", "Correct / 50", "Unsafe allows"],
-              rows: [
-                { cells: ["MARLIN + human review", "40", "0"], key: true },
-                { cells: ["Claude (Sonnet 5.5)", "36", "0 dangerous, 1 wrong"] },
-                { cells: ["Gemini", "34", "1 dangerous"] },
-                { cells: ["ChatGPT (GPT-6)", "32", "0 dangerous, 1 wrong"] },
-                { cells: ["MARLIN, pipeline only", "28", "0"], key: true }
-              ],
-              notesTitle: "Read this with the table",
-              notes: [
-                "Without review, the pipeline scores below all three frontier models. It never produced an unsafe allow: it fails closed.",
-                "Human review lifted the safety score from 18 to 29 of 36 and cut false refusals from 12 to 3.",
-                "The eval's own threats are documented: prompt bias, judge variance and sample size."
-              ]
-            },
-            scaleTitle: "Scale",
-            scale: ["6 instruments", "11 documents", "559 pages", "1,049 limits", "1,821 citations", "643 verified by code alone", "514 resolver decisions", "164 reviewer decisions", "~13k lines of Python", "316 automated tests"],
-            stackTitle: "Local stack",
-            stack: ["LangGraph", "Ollama", "gpt-oss:20b", "qwen3.5:9b", "phi4", "qwen3.5:27b (judge)", "nomic-embed-text", "LanceDB", "Docling", "Pydantic", "pint", "React"],
-            nextTitle: "In progress",
-            next: [
-              "Code generation: an approved plan becomes one coordinated MATLAB script, for review only. It never executes on hardware.",
-              "A stakeholder-owned vocabulary file that standardises names across instruments.",
-              "Condition-aware limits in the safety gate, and scaling to about 20 more instruments."
-            ],
-            note: "Lab code, so there is no public repository."
-          }
-        }
-      },
-      {
-        dates: "Dec 2025 – Jun 2026",
-        role: "Software Development Engineer Intern",
-        org: "The Software Practice",
-        orgUrl: "https://thesoftwarepractice.com/",
-        place: "Singapore",
-        bullets: [
-          { t: "Backend services", d: "Built and maintained backend services for HSA MEDICS, a Singapore government health-regulatory platform, in C#, ASP.NET Core and FastEndpoints: REST endpoints, request validation and service-layer logic for regulatory application workflows." },
-          { t: "Production defects", d: "Fixed production defects across payments, invoice lifecycle, dossier validation and document handling, tracing each issue through the API, service, EF Core and MySQL layers. Implemented submission validation (file-integrity checks, third-party input requests) with the supporting migrations." },
-          { t: "Integration tests", d: "Wrote 100+ integration tests with xUnit and WebApplicationFactory that run the real HTTP pipeline and database, expanding regression coverage. Shipped through code review and merge requests with senior engineers and QA." }
-        ],
-        tags: ["C#", "ASP.NET Core", "FastEndpoints", "EF Core", "MySQL", "xUnit"]
-      },
-      {
-        dates: "May 2025 – Jul 2025",
-        role: "Software Engineer Intern",
-        org: "Capgemini (Applied Innovation Exchange)",
-        orgUrl: "https://www.capgemini.com/about-us/who-we-are/innovation-ecosystem/applied-innovation-exchange/",
-        place: "Hyderabad, India",
-        bullets: [
-          { t: "Voice assistant", d: "Built a real-time voice assistant prototype: speaker recognition, Whisper speech-to-text, an LLM, then text-to-speech, streamed over WebRTC with FastRTC." },
-          { t: "Multi-agent RAG", d: "Prototyped multi-agent document summarisation with CrewAI and RAG pipelines (vector search + LLM), running models locally through Ollama for on-premise use." },
-          { t: "Video generation", d: "Evaluated open-source diffusion models for text-to-video and image-to-video generation as part of the lab's rapid GenAI prototyping." }
-        ],
-        tags: ["Whisper", "WebRTC", "FastRTC", "CrewAI", "RAG", "Ollama"]
-      }
+  about: {
+    kicker: "About",
+    title: "About me",
+    paragraphs: [
+      "I'm an AI and Software Engineer with a Master's in Computing (AI Specialisation) from the National University of Singapore. Turning data into intelligence, algorithms into insights, and complex ideas into AI-powered solutions is what draws me to this field.",
+      "The most interesting problems are rarely the ones with obvious answers; they're the ones that invite experimentation, challenge assumptions, and reward a closer look. Whether exploring an unfamiliar concept or working through a challenging problem, there's something particularly rewarding about getting to the heart of how things work.",
+      "There's always something new to figure out, and that's probably what makes working in technology so interesting to me."
+    ]
+  },
+
+  skills: {
+    kicker: "Skills",
+    title: "My Expertise",
+    intro: "A versatile skill set spanning system design, backend engineering, and deployment.",
+    groups: [
+      { icon: "ml", title: "AI & Machine Learning", items: ["Python", "PyTorch", "Scikit-learn", "Machine Learning", "Deep Learning"] },
+      { icon: "llm", title: "LLMs & Generative AI", items: ["LangChain", "LangGraph", "RAG", "Ollama", "Vector Databases", "CrewAI"] },
+      { icon: "server", title: "Backend & Application Development", items: ["FastAPI", "Flask", "REST APIs", "Python", "PostgreSQL"] },
+      { icon: "tools", title: "Tools & Infrastructure", items: ["Git", "Docker", "ChromaDB", "FAISS", "Ollama"] }
     ]
   },
 
   work: {
+    kicker: "Projects",
     title: "Selected work",
-    intro: "Three projects. Every number comes with how it was measured."
+    intro: "Three projects. Each case study shows how it works and how I know it works."
   },
 
   projects: [
     {
       slug: "pitwall",
+      category: "Machine Learning · AI Engineering · Full-Stack Development",
+      tagline: "Explainable Formula 1 race predictions powered by learning-to-rank ML and a tool-calling AI analyst.",
+      explanation: "An end-to-end F1 analytics platform combining race outcome prediction, explainable ML, interactive race visualizations and an AI assistant grounded in actual prediction tools.",
+      highlights: [
+        { t: "Leakage Investigation", d: "Identified and eliminated target leakage in the original prediction model." },
+        { t: "Agent Evaluation", d: "75% → 100% tool-selection accuracy." },
+        { t: "Performance Optimization", d: "6.87s → 3.08s median response time, without quality degradation." }
+      ],
+      techStack: ["Python", "LightGBM", "XGBoost", "SHAP", "LangGraph", "LangChain", "FastAPI", "React", "TypeScript", "Docker"],
       page: "pitwall.html",
       name: "PitWall Intelligence",
       kicker: "F1 race prediction · tool-calling agent",
@@ -277,7 +211,93 @@ window.CONTENT = {
     },
 
     {
+      slug: "hdb",
+      cardName: "Singapore HDB Price Prediction",
+      category: "Machine Learning · Predictive Analytics · Geospatial Data Science",
+      tagline: "Predicting Singapore resale flat prices through gradient boosting and geospatial feature engineering.",
+      explanation: "A tabular machine learning project exploring how location, accessibility, property attributes and market trends influence Singapore HDB resale prices.",
+      highlights: [
+        { t: "Geospatial Feature Engineering", d: "Spatial joins, amenity proximity and distance-based features." },
+        { t: "Loss-Metric Alignment", d: "Area-weighted training objective aligned with total resale price RMSE." },
+        { t: "Temporal Generalization", d: "Investigated the gap between random cross-validation and future-period prediction." }
+      ],
+      techStack: ["Python", "Scikit-learn", "HistGradientBoosting", "GeoPandas", "SHAP", "Pandas", "NumPy"],
+      page: "hdb.html",
+      name: "Singapore HDB Resale Price Prediction",
+      shortName: "HDB Price Prediction",
+      kicker: "Tabular ML · geospatial features · team of 5",
+      oneLiner: "HDB resale price prediction for Singapore flats, built for a class Kaggle competition (CS5228, NUS). Tabular ML with geospatial feature engineering: no LLM, RAG, agents or neural net in the final model.",
+      links: [
+        { label: "GitHub", href: "https://github.com/art3mis-xo/Singapore-Housing-Market-Prediction" }
+      ],
+      cardStats: [
+        { n: "26,252 SGD", d: "5-fold CV RMSE (± 309). 53% lower than a linear regression baseline." },
+        { n: "3.70%", d: "MAPE, with R² of 0.980, on 129,971 training rows." },
+        { n: "2.4×", d: "How much random CV overstated forward accuracy. On a 2024–25 holdout, RMSE is 62,625." }
+      ],
+      cardTags: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas"],
+      stats: [
+        { n: "26,252", k: "5-fold CV RMSE, SGD", d: "± 309. Linear regression baseline: 56,141." },
+        { n: "3.70%", k: "MAPE", d: "R² 0.980." },
+        { n: "62,625", k: "Temporal holdout RMSE", d: "Train 2017–23, test 2024–25. MAPE 7.66%." },
+        { n: "95 ms", k: "Single-row latency, p50", d: "p95 134 ms. 50,000 rows in 1.10 s." }
+      ],
+      problem: [
+        { t: "The task", d: "Predict the resale price of an HDB flat from its attributes and its location. The competition metric is RMSE on total price." },
+        { t: "The data", d: "129,971 training rows and 50,000 test rows, with 26 towns, 156 subzones and 21 flat models." }
+      ],
+      built: [
+        { t: "Gradient boosting", d: "scikit-learn `HistGradientBoostingRegressor`, 3,200 trees, 33 features." },
+        { t: "Loss–metric alignment", d: "Predict price per sqm and weight samples by area², so the training loss equals RMSE on total price." },
+        { t: "Geospatial features", d: "GeoPandas spatial joins in SVY21 (EPSG:3414), nearest-amenity walking distances, and non-overlapping 0–1 km / 1–2 km ring counts for MRT, malls, hawkers and schools." },
+        { t: "Target encoding", d: "For high-cardinality categories (towns, subzones, flat models), fit on train only." },
+        { t: "Time features", d: "Cyclic sin/cos month encoding and the quarterly Resale Price Index." },
+        { t: "Explainability", d: "Permutation importance and SHAP." }
+      ],
+      diagram: { id: "hdb", caption: "Location is turned into distances and ring counts before the model sees it." },
+      method: [
+        { t: "5-fold cross-validation", d: "Reported as mean ± standard deviation across folds." },
+        { t: "Two baselines", d: "A naive town × flat-type average and a linear regression, next to the model." },
+        { t: "Temporal holdout", d: "Train on 2017–23, test on 2024–25, to see how the model does forward in time." }
+      ],
+      results: {
+        cols: ["Metric", "Value", "Notes"],
+        rows: [
+          { cells: ["Final model, 5-fold CV RMSE", "26,252 ± 309 SGD", "129,971 training rows."] },
+          { cells: ["MAPE / R²", "3.70% / 0.980", ""] },
+          { cells: ["Linear regression baseline RMSE", "56,141", "The model is 53% lower."] },
+          { cells: ["Town × flat-type average baseline RMSE", "121,549", "The model is 78% lower."] },
+          { cells: ["Leak-free target encoding (refit per fold) RMSE", "26,203 ± 306", "In-fold encoding changed RMSE by only 49 SGD."] },
+          { cells: ["Temporal holdout RMSE", "62,625", "Train 2017–23, test 2024–25. MAPE 7.66%."], warn: true },
+          { cells: ["Batch inference, 50,000 rows", "1.10 s", ""] },
+          { cells: ["Single-row latency", "p50 95 ms, p95 134 ms", ""] }
+        ]
+      },
+      caveatsTitle: "Honest caveats",
+      caveats: [
+        "Random CV overstated forward accuracy 2.4× (26.3k → 62.6k RMSE), because trees cannot extrapolate the price index.",
+        "The Kaggle leaderboard score was not measured.",
+        "This was a team of 5."
+      ],
+      next: [
+        "Commit the evaluation script and its results to the repository.",
+        "Close the forward-in-time gap: tree models cannot extrapolate the price index."
+      ],
+      stack: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas", "NumPy", "Jupyter"]
+    }
+  ,
+
+    {
       slug: "study-sanctuary",
+      category: "Generative AI · RAG · Agentic Systems · Full-Stack Development",
+      tagline: "An AI-powered learning assistant combining personalized study workflows, document-grounded retrieval and automated assessment.",
+      explanation: "An intelligent study platform designed to transform learning materials into personalized learning experiences through conversational AI, retrieval-augmented generation and specialized learning workflows.",
+      highlights: [
+        { t: "Multi-Agent Architecture", d: "Router and specialist nodes for task-specific learning workflows." },
+        { t: "Document-Grounded Learning", d: "Retrieval-based question answering and quiz generation." },
+        { t: "Automated Assessment", d: "AI-powered answer evaluation and personalized feedback." }
+      ],
+      techStack: ["Python", "LangGraph", "LangChain", "FastAPI", "React", "Vite", "ChromaDB", "FastEmbed", "Groq"],
       page: "study-sanctuary.html",
       name: "Study Sanctuary",
       kicker: "Multi-agent tutor · hybrid RAG · evals",
@@ -375,74 +395,143 @@ window.CONTENT = {
         "Real users."
       ],
       stack: ["FastAPI", "LangGraph", "React", "ChromaDB / Pinecone", "FastEmbed bge-small", "BM25 + RRF", "Groq gpt-oss-120b", "Camelot", "SQLite", "pytest (102 tests)", "Render"]
-    },
-
-    {
-      slug: "hdb",
-      page: "hdb.html",
-      name: "Singapore HDB Resale Price Prediction",
-      shortName: "HDB Price Prediction",
-      kicker: "Tabular ML · geospatial features · team of 5",
-      oneLiner: "HDB resale price prediction for Singapore flats, built for a class Kaggle competition (CS5228, NUS). Tabular ML with geospatial feature engineering: no LLM, RAG, agents or neural net in the final model.",
-      links: [
-        { label: "GitHub", href: "https://github.com/art3mis-xo/Singapore-Housing-Market-Prediction" }
-      ],
-      cardStats: [
-        { n: "26,252 SGD", d: "5-fold CV RMSE (± 309). 53% lower than a linear regression baseline." },
-        { n: "3.70%", d: "MAPE, with R² of 0.980, on 129,971 training rows." },
-        { n: "2.4×", d: "How much random CV overstated forward accuracy. On a 2024–25 holdout, RMSE is 62,625." }
-      ],
-      cardTags: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas"],
-      stats: [
-        { n: "26,252", k: "5-fold CV RMSE, SGD", d: "± 309. Linear regression baseline: 56,141." },
-        { n: "3.70%", k: "MAPE", d: "R² 0.980." },
-        { n: "62,625", k: "Temporal holdout RMSE", d: "Train 2017–23, test 2024–25. MAPE 7.66%." },
-        { n: "95 ms", k: "Single-row latency, p50", d: "p95 134 ms. 50,000 rows in 1.10 s." }
-      ],
-      problem: [
-        { t: "The task", d: "Predict the resale price of an HDB flat from its attributes and its location. The competition metric is RMSE on total price." },
-        { t: "The data", d: "129,971 training rows and 50,000 test rows, with 26 towns, 156 subzones and 21 flat models." }
-      ],
-      built: [
-        { t: "Gradient boosting", d: "scikit-learn `HistGradientBoostingRegressor`, 3,200 trees, 33 features." },
-        { t: "Loss–metric alignment", d: "Predict price per sqm and weight samples by area², so the training loss equals RMSE on total price." },
-        { t: "Geospatial features", d: "GeoPandas spatial joins in SVY21 (EPSG:3414), nearest-amenity walking distances, and non-overlapping 0–1 km / 1–2 km ring counts for MRT, malls, hawkers and schools." },
-        { t: "Target encoding", d: "For high-cardinality categories (towns, subzones, flat models), fit on train only." },
-        { t: "Time features", d: "Cyclic sin/cos month encoding and the quarterly Resale Price Index." },
-        { t: "Explainability", d: "Permutation importance and SHAP." }
-      ],
-      diagram: { id: "hdb", caption: "Location is turned into distances and ring counts before the model sees it." },
-      method: [
-        { t: "5-fold cross-validation", d: "Reported as mean ± standard deviation across folds." },
-        { t: "Two baselines", d: "A naive town × flat-type average and a linear regression, next to the model." },
-        { t: "Temporal holdout", d: "Train on 2017–23, test on 2024–25, to see how the model does forward in time." }
-      ],
-      results: {
-        cols: ["Metric", "Value", "Notes"],
-        rows: [
-          { cells: ["Final model, 5-fold CV RMSE", "26,252 ± 309 SGD", "129,971 training rows."] },
-          { cells: ["MAPE / R²", "3.70% / 0.980", ""] },
-          { cells: ["Linear regression baseline RMSE", "56,141", "The model is 53% lower."] },
-          { cells: ["Town × flat-type average baseline RMSE", "121,549", "The model is 78% lower."] },
-          { cells: ["Leak-free target encoding (refit per fold) RMSE", "26,203 ± 306", "In-fold encoding changed RMSE by only 49 SGD."] },
-          { cells: ["Temporal holdout RMSE", "62,625", "Train 2017–23, test 2024–25. MAPE 7.66%."], warn: true },
-          { cells: ["Batch inference, 50,000 rows", "1.10 s", ""] },
-          { cells: ["Single-row latency", "p50 95 ms, p95 134 ms", ""] }
-        ]
-      },
-      caveatsTitle: "Honest caveats",
-      caveats: [
-        "Random CV overstated forward accuracy 2.4× (26.3k → 62.6k RMSE), because trees cannot extrapolate the price index.",
-        "The Kaggle leaderboard score was not measured.",
-        "This was a team of 5."
-      ],
-      next: [
-        "Commit the evaluation script and its results to the repository.",
-        "Close the forward-in-time gap: tree models cannot extrapolate the price index."
-      ],
-      stack: ["Python", "scikit-learn", "GeoPandas", "SHAP", "pandas", "NumPy", "Jupyter"]
     }
   ],
+
+  experience: {
+    kicker: "Experience",
+    title: "Career Journey",
+    intro: "A timeline of my professional growth and the companies I have contributed to.",
+    items: [
+      {
+        dates: "Oct 2026 – Present",
+        role: "Project Associate",
+        org: "Indian Institute of Technology Madras",
+        orgUrl: "https://www.iitm.ac.in/",
+        team: "Advanced Optical Communication (AOC) Testbed",
+        teamUrl: "https://www.aoctestbed.in/",
+        place: "Chennai, India",
+        headline: "MARLIN: a safety-first AI agent for lab instruments",
+        bullets: [
+          "Designed and built MARLIN, an on-prem, human-in-the-loop LLM system that converts 559 pages of instrument manuals into 1,049 page-cited safety limits, using a \"model proposes, code verifies\" architecture with deterministic grounding.",
+          "Built an evaluation harness to benchmark against GPT-6, Claude Sonnet 5.5 and Gemini. MARLIN scored 40/50 with zero unsafe allows, against 32–36 for the frontier models.",
+          "Showed that structured human review raised safety accuracy 61% (18 → 29/36) and cut false refusals by 75%, on a fully local model stack running on a single 16 GB GPU."
+        ],
+        more: { label: "How MARLIN works", href: "marlin.html" }
+      },
+      {
+        dates: "Dec 2025 – Jun 2026",
+        role: "Software Development Engineer Intern",
+        org: "The Software Practice",
+        orgUrl: "https://thesoftwarepractice.com/",
+        place: "Singapore",
+        bullets: [
+          "Built and maintained backend services for HSA MEDICS, a Singapore government health-regulatory platform, in C#, ASP.NET Core and FastEndpoints.",
+          "Fixed production defects across payments, invoice lifecycle, dossier validation and document handling, tracing each issue through the API, service, EF Core and MySQL layers.",
+          "Wrote 100+ integration tests with xUnit and WebApplicationFactory that run the real HTTP pipeline and database, shipped through code review with senior engineers and QA."
+        ]
+      },
+      {
+        dates: "May 2025 – Jul 2025",
+        role: "Software Engineer Intern",
+        org: "Capgemini (Applied Innovation Exchange)",
+        orgUrl: "https://www.capgemini.com/about-us/who-we-are/innovation-ecosystem/applied-innovation-exchange/",
+        place: "Hyderabad, India",
+        bullets: [
+          "Built a real-time voice assistant prototype: speaker recognition, Whisper speech-to-text, an LLM, then text-to-speech, streamed over WebRTC with FastRTC.",
+          "Prototyped multi-agent document summarisation with CrewAI and RAG pipelines (vector search + LLM), running models locally through Ollama for on-premise use.",
+          "Evaluated open-source diffusion models for text-to-video and image-to-video generation as part of the lab's rapid GenAI prototyping."
+        ]
+      }
+    ]
+  },
+
+  education: {
+    kicker: "Education",
+    title: "Education",
+    items: [
+      { school: "National University of Singapore", place: "Singapore", dates: "Aug 2024 – Jul 2026", degree: "Master of Computing (Artificial Intelligence Specialization)", grade: "GPA 4 / 5" },
+      { school: "Sri Ramachandra Faculty of Engineering and Technology", place: "Chennai, India", dates: "Aug 2020 – Jul 2024", degree: "Bachelor of Technology, Computer Science and Engineering (Artificial Intelligence and Machine Learning)", grade: "GPA 9.3 / 10" }
+    ]
+  },
+
+  /* MARLIN gets its own page (marlin.html), linked from the IIT Madras entry. It is never listed under projects. */
+  marlin: {
+    slug: "marlin",
+    page: "marlin.html",
+    name: "MARLIN",
+    kicker: "IIT Madras · AOC Testbed · Oct 2026 – Present",
+    oneLiner: "An on-prem, human-in-the-loop AI system that turns instrument manuals into verified, page-cited safety knowledge, then plans experiments in plain English and refuses anything the manuals don't allow.",
+    links: [],
+    note: "Lab code, so there is no public repository.",
+    backLabel: "Experience",
+    backHref: "index.html#experience",
+    stats: [
+      { n: "559", k: "Pages of manuals", d: "6 instruments, 11 documents." },
+      { n: "1,049", k: "Page-cited limits", d: "With 1,821 source citations; 643 verified by code alone." },
+      { n: "40 / 50", k: "Benchmark, with review", d: "Frontier models scored 32–36. The pipeline alone: 28." },
+      { n: "0", k: "Unsafe allows", d: "With or without review. It fails closed." }
+    ],
+    problem: [
+      { t: "The stakes", d: "Lab instruments worth crores; their limits buried in 500+ pages of manuals." },
+      { t: "The bar", d: "A wrong upper limit can destroy equipment, so a system that guesses is worse than no system." }
+    ],
+    builtCols: "tiles-4",
+    built: [
+      { t: "The model proposes, code verifies", d: "LLMs emit small, typed facts with a line citation. Deterministic code builds the JSON against a fixed Pydantic schema." },
+      { t: "Grounding by construction", d: "A value is verified only if its number literally appears on the cited line of printed text. Vision-model transcriptions can never self-verify." },
+      { t: "Coverage loop", d: "Code marks every numeric line that no fact cites. An agent must account for each one, and a second read audits every dismissal. At most 6 rounds." },
+      { t: "Two-model consensus", d: "gpt-oss:20b and phi4 read blind and independently. A fact is settled only if both agree and code finds every number on a cited line." },
+      { t: "Strict safety gate", d: "Unit conversion with pint, channel resolution, strictest-limit intersection. Fails closed on anything unverified, conflicting or unknown." },
+      { t: "Digest-bound approval", d: "Approval is bound to a cryptographic digest of the exact plan shown. Any later change resets it, and chat text can never approve." },
+      { t: "Layered knowledge", d: "Generated JSON, an agent-decision layer and a human-decision layer, merged at runtime. The person's decision wins." },
+      { t: "Fully on-prem", d: "Every model runs locally through Ollama on one 16 GB workstation GPU. No data leaves the lab." }
+    ],
+    engineeringTitle: "More of the engineering",
+    engineering: [
+      ["Offline pipeline", "Path-driven: point it at a folder of any depth and it builds the knowledge for every instrument in it. Parsing → extraction → code grounding → merge → missed-facts loop → two-model resolver → human review."],
+      ["Live agent", "A LangGraph two-node loop (agent ↔ tools), with no prebuilt chains."],
+      ["Model diversity", "The coverage agent deliberately uses a different model (qwen3.5:9b) from extraction, so the two don't share blind spots."],
+      ["Human-in-the-loop", "A reviewer console with its own login, review by list or by chat. The chat agent drafts a change, code previews the exact Now → After, and nothing is saved until the person confirms. 164 decisions so far."],
+      ["Config, not code", "Fact shapes live in a stakeholder-editable template, validated at load time and fingerprinted, so any edit re-versions extraction and its cache."],
+      ["Content-addressed caching", "Every page and decision is keyed by file hash plus prompt and model version, so reruns redo only what changed, and every rebuild writes a human-readable diff."],
+      ["Observability", "A per-turn trace of input, model reasoning, every tool call and result, and the plan before and after."],
+      ["RAG", "LanceDB with nomic-embed-text over the manuals, plus Docling table parsing that keeps row and column headings with every value."]
+    ],
+    diagrams: [
+      { id: "marlin-offline", caption: "Offline: manuals become verified, page-cited knowledge. No model writes the knowledge base." },
+      { id: "marlin-live", caption: "Live: the LLM can read or change state only through 9 deterministic tools. Every plan change is re-validated." }
+    ],
+    method: [
+      { t: "Independent answer keys", d: "Hand-built from the manuals, independent of the system, with page and quote for every value and the traps marked." },
+      { t: "36 behavioural safety tests", d: "Every system's output is converted and run through the same safety gate, and classed as correct, too strict, wrong or dangerous." },
+      { t: "14 fact questions", d: "Marked by a blind two-stage LLM judge (qwen3.5:27b). The judge never sees which system answered; a human spot-checks it." }
+    ],
+    results: {
+      cols: ["System", "Correct / 50", "Unsafe allows"],
+      rows: [
+        { cells: ["MARLIN + human review", "40", "0"], key: true },
+        { cells: ["Claude (Sonnet 5.5)", "36", "0 dangerous, 1 wrong"] },
+        { cells: ["Gemini", "34", "1 dangerous"] },
+        { cells: ["ChatGPT (GPT-6)", "32", "0 dangerous, 1 wrong"] },
+        { cells: ["MARLIN, pipeline only", "28", "0"], key: true }
+      ]
+    },
+    caveatsTitle: "Read this with the table",
+    caveats: [
+      "Without review, the pipeline scores below all three frontier models. It never produced an unsafe allow: it fails closed.",
+      "Human review lifted the safety score from 18 to 29 of 36 and cut false refusals from 12 to 3.",
+      "Same documents and one fixed prompt for every system, on 3 instruments and 50 questions. The eval's own threats are documented: prompt bias, judge variance and sample size."
+    ],
+    nextTitle: "In progress",
+    next: [
+      "Code generation: an approved plan becomes one coordinated MATLAB script, for review only (qwen2.5-coder; it never executes on hardware).",
+      "A stakeholder-owned vocabulary file that standardises names across instruments.",
+      "Condition-aware limits in the safety gate, and scaling to about 20 more instruments."
+    ],
+    scale: ["6 instruments", "11 documents", "559 pages", "1,049 limits", "1,821 citations", "643 verified by code alone", "514 resolver decisions", "164 reviewer decisions", "~13k lines of Python", "316 automated tests"],
+    stack: ["LangGraph", "Ollama", "gpt-oss:20b", "qwen3.5:9b", "phi4", "qwen3.5:27b (judge)", "nomic-embed-text", "LanceDB", "Docling", "Pydantic", "pint", "React"]
+  },
 
   publication: {
     title: "Publication",
@@ -462,28 +551,10 @@ window.CONTENT = {
     linkLabel: "Read the chapter"
   },
 
-  about: {
-    title: "About",
-    bio: [
-      "I'm an AI engineer with a background in software engineering and artificial intelligence.",
-      "I'm most interested in the engineering side of AI: building systems that are useful, efficient and dependable, and that handle the messy realities that come after the demo works."
-    ],
-    educationTitle: "Education",
-    education: [
-      { degree: "Master of Computing, Artificial Intelligence", school: "National University of Singapore", dates: "Aug 2024 – Jul 2026" },
-      { degree: "B.Tech, Computer Science & Engineering (AI & ML)", school: "Sri Ramachandra Faculty of Engineering and Technology, Chennai", dates: "Aug 2020 – Jul 2024", note: "9.3 / 10, Distinction" }
-    ],
-    skillsTitle: "Skills",
-    skills: [
-      { group: "Languages", items: ["Python", "C#", "TypeScript", "SQL"] },
-      { group: "ML", items: ["PyTorch", "scikit-learn", "XGBoost", "LightGBM", "SHAP", "CNNs", "Vision Transformers", "time-based validation"] },
-      { group: "Retrieval", items: ["FAISS", "ChromaDB", "LanceDB", "Pinecone"] },
-      { group: "Backend & infra", items: ["FastAPI", "ASP.NET Core", "FastEndpoints", "EF Core", "MySQL", "React", "Docker", "GitHub Actions", "Render", "Vercel"] },
-      { group: "LLM systems", items: ["LangGraph", "CrewAI", "LangChain", "RAG", "tool-calling agents", "MCP", "structured outputs (Pydantic)", "LLM evaluation (retrieval hit@k/MRR, intent accuracy)", "Ollama", "Groq", "Whisper"] }
-    ],
-    beyondTitle: "When I'm Not Building",
-    beyondIntro: "The things that keep me curious when I'm not working on AI.",
-    beyond: [
+  beyond: {
+    title: "When I'm Not Building",
+    intro: "The things that keep me curious when I'm not working on AI.",
+    items: [
       { t: "F1", d: "Because apparently watching cars go in circles is a personality trait." },
       { t: "Chess", d: "For the neuroplasticity™." },
       { t: "Sudoku", d: "When I need a break from actual problems, I create smaller ones." },
@@ -494,8 +565,8 @@ window.CONTENT = {
   },
 
   contact: {
-    title: "Hiring for an AI engineering role?",
-    accent: "Email me."
+    title: "Let's Work Together",
+    text: "Have a project in mind or just want to chat? I'd love to hear from you. Send me a message and I'll get back to you within 24 hours."
   },
 
   footer: "© 2026 Akshaya Vajpeyarr"
