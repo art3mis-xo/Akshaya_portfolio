@@ -179,10 +179,10 @@
       '<ol class="journey">' + map(e.items, function (x, i) {
         return '<li class="j-item rv' + (i % 2 ? " right" : " left") + '"><span class="j-dot" aria-hidden="true"></span><div class="j-card">' +
           '<p class="j-dates">' + esc(x.dates) + "</p>" +
-          "<h3>" + esc(x.role) + "</h3>" +
-          '<p class="j-org"><a href="' + x.orgUrl + '"' + ext(x.orgUrl) + ">" + esc(x.org) + "</a>" +
-          (x.team ? '<br><a href="' + x.teamUrl + '"' + ext(x.teamUrl) + ">" + esc(x.team) + "</a>" : "") +
-          '<span class="j-place">' + ICON.pin + esc(x.place) + "</span></p>" +
+          '<h3><a href="' + x.orgUrl + '"' + ext(x.orgUrl) + ">" + esc(x.org) + "</a></h3>" +
+          '<p class="j-role">' + esc(x.role) + "</p>" +
+          (x.team ? '<p class="j-team"><a href="' + x.teamUrl + '"' + ext(x.teamUrl) + ">" + esc(x.team) + "</a></p>" : "") +
+          '<p class="j-place">' + ICON.pin + esc(x.place) + "</p>" +
           (x.headline ? '<p class="j-headline">' + esc(x.headline) + "</p>" : "") +
           checks(x.bullets) +
           (x.more ? '<a class="j-more" href="' + x.more.href + '">' + esc(x.more.label) + " " + ICON.next + "</a>" : "") +
