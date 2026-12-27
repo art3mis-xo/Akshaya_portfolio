@@ -35,28 +35,6 @@
         [["val", "Validation", "5-fold CV + time holdout"], ["exp", "Explainability", "SHAP + permutation"]]
       ],
       edges: [["tx", "geo"], ["tx", "enc"], ["amen", "geo"], ["geo", "model"], ["enc", "model"], ["model", "val"], ["model", "exp"]]
-    },
-    "marlin-offline": {
-      alt: "MARLIN offline pipeline. Manuals are parsed, an LLM extracts typed facts with line citations, code grounds each number on its cited line while a coverage loop checks every numeric line, two models resolve facts blind, and disagreements go to human review.",
-      layers: [
-        [["man", "Instrument manuals", "559 pages, 11 documents"]],
-        [["ext", "Extraction", "typed facts + line cites"]],
-        [["ground", "Code grounding", "number on cited line?", true], ["cov", "Coverage loop", "every numeric line"]],
-        [["res", "Two-model resolver", "blind, both must agree"]],
-        [["rev", "Human review", "disagreements only"]]
-      ],
-      edges: [["man", "ext"], ["ext", "ground"], ["ground", "cov", 2], ["ground", "res"], ["res", "rev"]]
-    },
-    "marlin-live": {
-      alt: "MARLIN live agent. A plain-English request goes to a LangGraph agent that can act only through 9 deterministic tools. Tools pass every plan through a safety gate that reads the layered knowledge, and approval is bound to a digest of the plan.",
-      layers: [
-        [["req", "Request", "plain English"]],
-        [["agent", "LangGraph agent", "agent ↔ tools loop"]],
-        [["tools", "9 deterministic tools", "only way to touch state"]],
-        [["gate", "Safety gate", "units, limits, fail-closed", true], ["know", "Layered knowledge", "JSON + agent + human"]],
-        [["ok", "Approval", "bound to plan digest"]]
-      ],
-      edges: [["req", "agent"], ["agent", "tools", 2], ["tools", "gate"], ["know", "gate"], ["gate", "ok"]]
     }
   };
 

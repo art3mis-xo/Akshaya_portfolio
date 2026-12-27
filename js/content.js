@@ -399,18 +399,30 @@ window.CONTENT = {
     intro: "A timeline of my professional growth and the companies I have contributed to.",
     items: [
       {
-        dates: "Oct 2026 – Present",
+        dates: "Jan 2027 – Present",
+        role: "Graduate Engineer Trainee",
+        org: "WAISL",
+        orgUrl: "https://www.waisl.in",
+        place: "Bengaluru, India",
+        headline: "Now boarding: a brand new role",
+        bullets: [
+          "Just joined, so there's not much to report yet. Currently mastering the coffee machine and everyone's names.",
+          "Real updates are on the way. Status: 200 OK, content loading. Check back once I've shipped something."
+        ]
+      },
+      {
+        dates: "Oct 2026 – Dec 2026",
         role: "Project Associate",
         org: "Indian Institute of Technology Madras",
         orgUrl: "https://www.iitm.ac.in/",
         team: "Advanced Optical Communication (AOC) Testbed",
         teamUrl: "https://www.aoctestbed.in/",
         place: "Chennai, India",
-        headline: "MARLIN: a safety-first AI agent for lab instruments",
+        headline: "MARLIN: a safety-first AI assistant for lab instruments",
         bullets: [
-          "Designed and built MARLIN, an on-prem, human-in-the-loop LLM system that converts 559 pages of instrument manuals into 1,049 page-cited safety limits, using a \"model proposes, code verifies\" architecture with deterministic grounding.",
-          "Built an evaluation harness to benchmark against GPT-6, Claude Sonnet 5.5 and Gemini. MARLIN scored 40/50 with zero unsafe allows, against 32–36 for the frontier models.",
-          "Showed that structured human review raised safety accuracy 61% (18 → 29/36) and cut false refusals by 75%, on a fully local model stack running on a single 16 GB GPU."
+          "Designed and built MARLIN, a fully local LLM system that turns instrument manuals into page-cited facts, then checks researchers' experiment plans against them.",
+          "Gave code the final say over the models: every quote must appear on its cited page, and numeric limits are checked with units. Code can block a setting, but never approve one.",
+          "Benchmarked against ChatGPT, Claude and Gemini on 3 power supplies' manuals. MARLIN extracted more facts on all three, with 211 of 214 sampled facts correct."
         ],
         more: { label: "How MARLIN works", href: "marlin.html" }
       },
@@ -455,77 +467,71 @@ window.CONTENT = {
     slug: "marlin",
     page: "marlin.html",
     name: "MARLIN",
-    kicker: "IIT Madras · AOC Testbed · Oct 2026 – Present",
-    oneLiner: "An on-prem, human-in-the-loop AI system that turns instrument manuals into verified, page-cited safety knowledge, then plans experiments in plain English and refuses anything the manuals don't allow.",
+    kicker: "IIT Madras · AOC Testbed · Oct 2026 – Dec 2026",
+    oneLiner: "An AI lab assistant that has to show its evidence. It reads instrument manuals, helps researchers plan experiments in chat, and blocks settings the manuals don't allow.",
     links: [],
-    note: "Lab code, so there is no public repository.",
+    note: "Lab code, so there's no public repository.",
     backLabel: "Experience",
     backHref: "index.html#experience",
     stats: [
-      { n: "559", k: "Pages of manuals", d: "6 instruments, 11 documents." },
-      { n: "1,049", k: "Page-cited limits", d: "With 1,821 source citations; 643 verified by code alone." },
-      { n: "40 / 50", k: "Benchmark, with review", d: "Frontier models scored 32–36. The pipeline alone: 28." },
-      { n: "0", k: "Unsafe allows", d: "With or without review. It fails closed." }
+      { n: "~92%", d: "of extracted facts settled without a person" },
+      { n: "211 / 214", d: "sampled facts correct" },
+      { n: "1 GPU", d: "16 GB, with every model running locally" }
     ],
-    problem: [
-      { t: "The stakes", d: "Lab instruments worth crores; their limits buried in 500+ pages of manuals." },
-      { t: "The bar", d: "A wrong upper limit can destroy equipment, so a system that guesses is worse than no system." }
-    ],
-    builtCols: "tiles-4",
-    built: [
-      { t: "The model proposes, code verifies", d: "LLMs emit small, typed facts with a line citation. Deterministic code builds the JSON against a fixed Pydantic schema." },
-      { t: "Grounding by construction", d: "A value is verified only if its number literally appears on the cited line of printed text. Vision-model transcriptions can never self-verify." },
-      { t: "Coverage loop", d: "Code marks every numeric line that no fact cites. An agent must account for each one, and a second read audits every dismissal. At most 6 rounds." },
-      { t: "Two-model consensus", d: "gpt-oss:20b and phi4 read blind and independently. A fact is settled only if both agree and code finds every number on a cited line." },
-      { t: "Strict safety gate", d: "Unit conversion with pint, channel resolution, strictest-limit intersection. Fails closed on anything unverified, conflicting or unknown." },
-      { t: "Digest-bound approval", d: "Approval is bound to a cryptographic digest of the exact plan shown. Any later change resets it, and chat text can never approve." },
-      { t: "Layered knowledge", d: "Generated JSON, an agent-decision layer and a human-decision layer, merged at runtime. The person's decision wins." },
-      { t: "Fully on-prem", d: "Every model runs locally through Ollama on one 16 GB workstation GPU. No data leaves the lab." }
-    ],
-    engineeringTitle: "More of the engineering",
-    engineering: [
-      ["Offline pipeline", "Path-driven: point it at a folder of any depth and it builds the knowledge for every instrument in it. Parsing → extraction → code grounding → merge → missed-facts loop → two-model resolver → human review."],
-      ["Live agent", "A LangGraph two-node loop (agent ↔ tools), with no prebuilt chains."],
-      ["Model diversity", "The coverage agent deliberately uses a different model (qwen3.5:9b) from extraction, so the two don't share blind spots."],
-      ["Human-in-the-loop", "A reviewer console with its own login, review by list or by chat. The chat agent drafts a change, code previews the exact Now → After, and nothing is saved until the person confirms. 164 decisions so far."],
-      ["Config, not code", "Fact shapes live in a stakeholder-editable template, validated at load time and fingerprinted, so any edit re-versions extraction and its cache."],
-      ["Content-addressed caching", "Every page and decision is keyed by file hash plus prompt and model version, so reruns redo only what changed, and every rebuild writes a human-readable diff."],
-      ["Observability", "A per-turn trace of input, model reasoning, every tool call and result, and the plan before and after."],
-      ["RAG", "LanceDB with nomic-embed-text over the manuals, plus Docling table parsing that keeps row and column headings with every value."]
-    ],
-    diagrams: [
-      { id: "marlin-offline", caption: "Offline: manuals become verified, page-cited knowledge. No model writes the knowledge base." },
-      { id: "marlin-live", caption: "Live: the LLM can read or change state only through 9 deterministic tools. Every plan change is re-validated." }
-    ],
-    method: [
-      { t: "Independent answer keys", d: "Hand-built from the manuals, independent of the system, with page and quote for every value and the traps marked." },
-      { t: "36 behavioural safety tests", d: "Every system's output is converted and run through the same safety gate, and classed as correct, too strict, wrong or dangerous." },
-      { t: "14 fact questions", d: "Marked by a blind two-stage LLM judge (qwen3.5:27b). The judge never sees which system answered; a human spot-checks it." }
-    ],
-    results: {
-      cols: ["System", "Correct / 50", "Unsafe allows"],
-      rows: [
-        { cells: ["MARLIN + human review", "40", "0"], key: true },
-        { cells: ["Claude (Sonnet 5.5)", "36", "0 dangerous, 1 wrong"] },
-        { cells: ["Gemini", "34", "1 dangerous"] },
-        { cells: ["ChatGPT (GPT-6)", "32", "0 dangerous, 1 wrong"] },
-        { cells: ["MARLIN, pipeline only", "28", "0"], key: true }
-      ]
-    },
-    caveatsTitle: "Read this with the table",
-    caveats: [
-      "Without review, the pipeline scores below all three frontier models. It never produced an unsafe allow: it fails closed.",
-      "Human review lifted the safety score from 18 to 29 of 36 and cut false refusals from 12 to 3.",
-      "Same documents and one fixed prompt for every system, on 3 instruments and 50 questions. The eval's own threats are documented: prompt bias, judge variance and sample size."
-    ],
-    nextTitle: "In progress",
-    next: [
-      "Code generation: an approved plan becomes one coordinated MATLAB script, for review only (qwen2.5-coder; it never executes on hardware).",
-      "A stakeholder-owned vocabulary file that standardises names across instruments.",
-      "Condition-aware limits in the safety gate, and scaling to about 20 more instruments."
-    ],
-    scale: ["6 instruments", "11 documents", "559 pages", "1,049 limits", "1,821 citations", "643 verified by code alone", "514 resolver decisions", "164 reviewer decisions", "~13k lines of Python", "316 automated tests"],
-    stack: ["LangGraph", "Ollama", "gpt-oss:20b", "qwen3.5:9b", "phi4", "qwen3.5:27b (judge)", "nomic-embed-text", "LanceDB", "Docling", "Pydantic", "pint", "React"]
+    /* Each block is one of: text, tiles, story, list, note, chips. "nav" is the short label in the page menu. */
+    sections: [
+      { id: "question", nav: "The 40 V question", title: "The 40 V question", blocks: [
+        { story: { after: "40 V", text: [
+          "A researcher asked for 40 V at 1 A from a supply rated for 0–30 V. MARLIN flagged the voltage, pointed to the exact page and line in the manual, and kept approval closed.",
+          "**That's the whole project in one message.**"
+        ] } }
+      ] },
+      { id: "why", nav: "Why", title: "Why guessing isn't good enough", blocks: [
+        { tiles: [
+          { d: "The limits that protect lab equipment are buried in long manuals. A chatbot can read them, but it can also get a number wrong and sound sure about it. Here, a wrong number could damage real equipment." },
+          { d: "So I didn't try to build a model that's always right. I built a system that doesn't take the model's word for it." }
+        ] }
+      ] },
+      { id: "trust", nav: "How a fact earns trust", title: "How a fact earns trust", blocks: [
+        { cols: "tiles-4", tiles: [
+          { t: "1. Show the source", d: "Every fact needs a quote, and code checks that the quote is on the cited page." },
+          { t: "2. Double-check images", d: "Two models read each image separately. If they disagree, a third reads it blind, and two must match." },
+          { t: "3. Settle conflicts", d: "When facts clash, two models review them, one without seeing the other's answer." },
+          { t: "4. Ask a person", d: "Only what's still unresolved goes to a reviewer." }
+        ] }
+      ] },
+      { id: "script", nav: "From chat to script", title: "From chat to script", blocks: [
+        { tiles: [
+          { d: "The model decides which facts apply to a plan. Code then compares the numbers and units. It can block a setting, but never approve one. If anything behind a check changes, that check has to run again." },
+          { d: "Once the researcher approves the plan, MARLIN drafts a MATLAB script for them to review. It never runs anything on the hardware." }
+        ] }
+      ] },
+      { id: "wrong", nav: "What went wrong", title: "What went wrong", blocks: [
+        { story: { before: "40 V", after: "30 V", text: [
+          "In one test, a researcher typed 40 V and the chat quietly changed it to 30 V. It looked helpful, but nobody had asked for 30 V.",
+          "A better prompt might have hidden the problem. Instead, I added a rule in code: MARLIN can't use a number the researcher never wrote."
+        ] } }
+      ] },
+      { id: "results", nav: "Results", title: "Results", blocks: [
+        { text: "I tested MARLIN against ChatGPT, Claude and Gemini on the manuals for three DC power supplies, giving each the same instructions." },
+        { tiles: [
+          { t: "Accuracy was similar", d: "Every system scored 95–100% on sampled facts. MARLIN got 211 of 214 right while running entirely on the lab's own machine." },
+          { t: "Few facts needed a person", d: "About 8% were still waiting for review after the automatic checks." }
+        ] },
+        { note: "Claude did the first round of marking with the system names hidden, and I checked every row. I didn't measure how many facts each system missed." }
+      ] },
+      { id: "unfinished", nav: "What's unfinished", title: "What's unfinished", blocks: [
+        { list: [
+          "The comparison covers only DC power supplies.",
+          "Script generation has been tested on just one real case.",
+          "The newest chat model hasn't been benchmarked yet."
+        ] }
+      ] },
+      { id: "role", nav: "My role", title: "My role", blocks: [
+        { text: "I designed the system, made the engineering decisions, and ran the evaluation. I built it with Claude Code as my coding assistant." },
+        { title: "Stack", chips: ["Python", "FastAPI", "React/TypeScript", "Ollama", "Docling", "pint", "MATLAB"] }
+      ] }
+    ]
   },
 
   publication: {

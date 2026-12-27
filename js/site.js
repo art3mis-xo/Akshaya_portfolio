@@ -47,7 +47,7 @@
   function tiles(list, cls, tag) {
     tag = tag || "h4";
     return '<div class="tiles ' + (cls || "") + '">' + map(list, function (t) {
-      return '<div class="tile"><' + tag + ">" + fmt(t.t) + "</" + tag + "><p>" + fmt(t.d) + "</p></div>";
+      return '<div class="tile">' + (t.t ? "<" + tag + ">" + fmt(t.t) + "</" + tag + ">" : "") + "<p>" + fmt(t.d) + "</p></div>";
     }) + "</div>";
   }
   function rows(list) {
@@ -238,8 +238,7 @@
     C.projects.forEach(function (p, i) { if (p.slug === slug) idx = i; });
     var p = idx >= 0 ? C.projects[idx] : C[slug];
     var nextP = C.projects[(idx + 1) % C.projects.length];
-    var sections = [["problem", "Problem"], ["built", "What I built"], ["architecture", "Architecture"], ["evidence", "How I know it works"], ["next", p.nextTitle || "What I'd do next"]];
-    var diagrams = p.diagrams || [p.diagram];
+    var sections = p.sections ? p.sections.map(function (s) { return [s.id, esc(s.nav)]; }) : [["problem", "Problem"], ["built", "What I built"], ["architecture", "Architecture"], ["evidence", "How I know it works"], ["next", "What I'd do next"]];
 
     function sec(id, title, inner) {
       return '<section class="p-section" id="' + id + '"><div class="container"><h2 class="rv">' + esc(title) + "</h2>" + inner + "</div></section>";
@@ -250,7 +249,29 @@
     var protocol = p.protocol ? '<div class="protocol rv"><h3 class="sub-h">' + esc(p.protocol.title) + '</h3><ol class="steps">' +
       map(p.protocol.steps, function (s) { return "<li><span>" + esc(s.k) + "</span><strong>" + esc(s.v) + "</strong></li>"; }) +
       '</ol><p class="note">' + esc(p.protocol.note) + "</p></div>" : "";
-    var builtCols = p.builtCols || (p.built.length > 4 ? "tiles-3" : "tiles-2");
+
+    // One block of a page that defines its own sections (see marlin in js/content.js)
+    function block(b) {
+      var inner = b.text ? '<p class="lead">' + fmt(b.text) + "</p>" :
+        b.tiles ? tiles(b.tiles, b.cols || "tiles-2", "h3") :
+        b.list ? '<ul class="list big">' + map(b.list, function (x) { return "<li>" + fmt(x) + "</li>"; }) + "</ul>" :
+        b.note ? '<p class="note">' + fmt(b.note) + "</p>" :
+        b.chips ? chips(b.chips) :
+        '<div class="story"><div class="story-num">' + (b.story.before ? "<s>" + esc(b.story.before) + "</s>" : "") + "<span>" + esc(b.story.after) + '</span></div><div class="story-text">' +
+          map(b.story.text, function (x) { return "<p>" + fmt(x) + "</p>"; }) + "</div></div>";
+      return '<div class="rv">' + (b.title ? '<h3 class="sub-h">' + esc(b.title) + "</h3>" : "") + inner + "</div>";
+    }
+    function standard() {
+      return sec("problem", "Problem", '<div class="rv">' + tiles(p.problem, "tiles-2", "h3") + "</div>" + story) +
+      sec("built", "What I built", '<div class="rv">' + tiles(p.built, p.built.length > 4 ? "tiles-3" : "tiles-2", "h3") + "</div>" +
+        (p.decisions ? '<div class="rv"><h3 class="sub-h">' + esc(p.decisionsTitle) + "</h3>" + accordion(p.decisions) + "</div>" : "") +
+        (p.engineering ? '<div class="rv"><h3 class="sub-h">' + esc(p.engineeringTitle) + "</h3>" + rows(p.engineering) + "</div>" : "")) +
+      sec("architecture", "Architecture", '<div class="rv">' + figure(p.diagram, "auto") + "</div>") +
+      sec("evidence", "How I know it works", protocol + '<div class="rv">' + tiles(p.method, "tiles-3", "h3") + "</div>" +
+        '<div class="rv">' + table(p.results) + "</div>" + '<div class="rv">' + callout(p.caveatsTitle, p.caveats, "h3") + "</div>") +
+      sec("next", "What I'd do next", '<ul class="list big rv">' + map(p.next, function (n) { return "<li>" + fmt(n) + "</li>"; }) + "</ul>" +
+        '<div class="rv"><h3 class="sub-h">Stack</h3>' + chips(p.stack) + "</div>");
+    }
 
     return '<article><header class="p-hero"><div class="container">' +
       '<a class="back" href="' + (p.backHref || "index.html#projects") + '">' + ICON.back + " " + esc(p.backLabel || "All projects") + "</a>" +
@@ -260,20 +281,11 @@
         return '<a class="btn' + (i === 0 ? " primary" : "") + '" href="' + l.href + '"' + ext(l.href) + ">" + esc(l.label) + " " + ICON.out + "</a>";
       }) + "</div>" : "") +
       (p.note ? '<p class="note p-note">' + esc(p.note) + "</p>" : "") +
-      stats(p.stats, "stats-4") +
+      stats(p.stats, p.stats.length === 4 ? "stats-4" : "") +
       (p.video ? '<div id="video" class="rv">' + video(p.video) + "</div>" : "") +
       '<nav class="p-nav" aria-label="On this page"><ul>' + map(sections, function (s) { return '<li><a href="#' + s[0] + '">' + s[1] + "</a></li>"; }) + "</ul></nav>" +
       "</div></header>" +
-      sec("problem", "Problem", '<div class="rv">' + tiles(p.problem, "tiles-2", "h3") + "</div>" + story) +
-      sec("built", "What I built", '<div class="rv">' + tiles(p.built, builtCols, "h3") + "</div>" +
-        (p.decisions ? '<div class="rv"><h3 class="sub-h">' + esc(p.decisionsTitle) + "</h3>" + accordion(p.decisions) + "</div>" : "") +
-        (p.engineering ? '<div class="rv"><h3 class="sub-h">' + esc(p.engineeringTitle) + "</h3>" + rows(p.engineering) + "</div>" : "")) +
-      sec("architecture", "Architecture", map(diagrams, function (d) { return '<div class="rv">' + figure(d, "auto") + "</div>"; })) +
-      sec("evidence", "How I know it works", protocol + '<div class="rv">' + tiles(p.method, "tiles-3", "h3") + "</div>" +
-        '<div class="rv">' + table(p.results) + "</div>" + '<div class="rv">' + callout(p.caveatsTitle, p.caveats, "h3") + "</div>") +
-      sec("next", p.nextTitle || "What I'd do next", '<ul class="list big rv">' + map(p.next, function (n) { return "<li>" + fmt(n) + "</li>"; }) + "</ul>" +
-        (p.scale ? '<div class="rv"><h3 class="sub-h">Scale</h3>' + chips(p.scale) + "</div>" : "") +
-        '<div class="rv"><h3 class="sub-h">Stack</h3>' + chips(p.stack) + "</div>") +
+      (p.sections ? map(p.sections, function (s) { return sec(s.id, s.title, map(s.blocks, block)); }) : standard()) +
       '<nav class="p-next" aria-label="More work"><div class="container"><a href="' + nextP.page + '"><span>' + (idx >= 0 ? "Next project" : "Selected work") + "</span><strong>" + esc(nextP.shortName || nextP.name) + " " + ICON.next + "</strong></a></div></nav>" +
       "</article>";
   }
