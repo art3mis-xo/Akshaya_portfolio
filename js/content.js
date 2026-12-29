@@ -400,8 +400,8 @@ window.CONTENT = {
     items: [
       {
         dates: "Jan 2027 – Present",
-        role: "Graduate Engineer Trainee",
-        org: "WAISL",
+        role: "Data Scientist - Trainee",
+        org: "WAISL Limited",
         orgUrl: "https://www.waisl.in",
         place: "Bengaluru, India",
         headline: "Now boarding: a brand new role",
